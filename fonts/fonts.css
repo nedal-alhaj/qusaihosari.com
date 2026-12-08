@@ -1,0 +1,93 @@
+/* Local Open-Source (SIL OFL) Bilingual Font System
+ * Latin:
+ *   - Cinzel (400)                    -> Display wordmark (inspired by Basebloom)
+ *   - Cormorant Garamond (300i, 400i) -> Editorial italic serif (inspired by IvyOra Display)
+ *   - Plus Jakarta Sans (400, 600)    -> UI & body sans-serif (inspired by Area Normal)
+ * Arabic:
+ *   - Amiri (400, 400i)               -> Editorial Arabic serif & display
+ *   - IBM Plex Sans Arabic (400, 600) -> Clean Arabic UI & body sans-serif
+ */
+
+@font-face {
+  font-family: 'Cinzel';
+  src: url('./Cinzel-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('./CormorantGaramond-LightItalic.woff2') format('woff2');
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('./CormorantGaramond-RegularItalic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('./PlusJakartaSans-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('./PlusJakartaSans-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Amiri';
+  src: url('./Amiri-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Amiri';
+  src: url('./Amiri-Italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  src: url('./IBMPlexSansArabic-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  src: url('./IBMPlexSansArabic-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-display: 'Cinzel', 'Amiri', Georgia, serif;
+  --font-serif: 'Cormorant Garamond', 'Amiri', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+}
+
+html[dir="rtl"] {
+  --font-display: 'Amiri', 'Cinzel', Georgia, serif;
+  --font-serif: 'Amiri', 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}

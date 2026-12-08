@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="obsidian">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Qusai Hosari — Coming Soon | qusaihosari.com</title>
+  <meta name="description" content="Qusai Hosari — Coming Soon at qusaihosari.com | قصي الحصري — قريباً." />
+  <meta property="og:title" content="Qusai Hosari — Coming Soon | قصي الحصري" />
+  <meta property="og:description" content="Qusai Hosari — Coming Soon at qusaihosari.com" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://qusaihosari.com/" />
+  <meta name="theme-color" content="#010101" />
+
+  <link rel="stylesheet" href="./fonts/fonts.css" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="./main.js" defer></script>
+</head>
+<body>
+  <!-- Subtle analog film grain overlay -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Full-screen 12x8 Scattered Matrix Preloader (dondregreen.com signature intro) -->
+  <div class="preloader-matrix" id="preloader-matrix" aria-hidden="true"></div>
+
+  <!-- Bold Camera Viewfinder L-shaped Corner Brackets (matching dondregreen.com) -->
+  <div class="viewfinder" aria-hidden="true">
+    <span class="vf-corner vf-tl"></span>
+    <span class="vf-corner vf-tr"></span>
+    <span class="vf-corner vf-bl"></span>
+    <span class="vf-corner vf-br"></span>
+  </div>
+
+  <!-- Main Viewport Shell -->
+  <div class="page-shell">
+    <!-- Top Centered Language Trigger (mirrors centered MENU on dondregreen.com) -->
+    <header class="hud hud-top" id="hud-top">
+      <button
+        type="button"
+        class="hud-btn lang-btn"
+        id="lang-toggle"
+        aria-label="التبديل إلى العربية"
+      >
+        <span class="btn-label" id="lang-label">عربي</span>
+      </button>
+    </header>
+
+    <!-- Massive Full-Width Asymmetric Wordmark + Coming Soon -->
+    <main class="hero" id="hero-stage">
+      <h1 class="hero-name" id="hero-name" aria-live="polite">
+        <span class="name-line" id="name-line-1">
+          <span class="hero-char" data-idx="0">Q</span><span class="hero-char" data-idx="1">U</span><span class="hero-char" data-idx="2">S</span><span class="hero-char" data-idx="3">A</span><span class="hero-char" data-idx="4">I</span>
+        </span>
+        <span class="name-line" id="name-line-2">
+          <span class="hero-char" data-idx="5">H</span><span class="hero-char" data-idx="6">O</span><span class="hero-char" data-idx="7">S</span><span class="hero-char" data-idx="8">A</span><span class="hero-char" data-idx="9">R</span><span class="hero-char" data-idx="10">I</span>
+        </span>
+      </h1>
+
+      <div class="coming-soon-block reveal-item">
+        <p class="coming-soon-text" id="coming-soon-text">Coming Soon</p>
+        <p class="hero-caption" id="hero-caption">QUSAIHOSARI.COM</p>
+      </div>
+    </main>
+
+    <!-- Persistent Bottom HUD (exact dondregreen.com 3-column layout) -->
+    <footer class="hud hud-bottom" id="hud-bottom">
+      <button
+        type="button"
+        class="hud-btn theme-btn"
+        id="theme-toggle"
+        aria-label="Change Color Theme"
+      >
+        <span class="btn-label" id="theme-label">CHANGE THEME</span>
+      </button>
+
+      <div class="hud-center-meta" id="hud-center-meta">
+        <span class="meta-italic" id="meta-line-1">COMING</span>
+        <span class="meta-sans" id="meta-line-2">SOON</span>
+      </div>
+
+      <div class="hud-clock" id="hud-clock" dir="ltr" aria-live="off">
+        <span id="clock-time">--:--</span>
+        <span id="clock-tz">(GMT+4)</span>
+        <span class="clock-dot" aria-hidden="true">•</span>
+        <span class="clock-loc">QH</span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

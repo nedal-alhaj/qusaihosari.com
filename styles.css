@@ -1,0 +1,402 @@
+/* ==========================================================================
+   Qusai Hosari — Coming Soon (qusaihosari.com)
+   Faithful to dondregreen.com proportions, bold L-brackets, 4 duotone palettes
+   ========================================================================== */
+
+:root,
+html[data-theme="obsidian"] {
+  --bg: #010101;
+  --fg: #FEFAE0;
+  --fg-muted: rgba(254, 250, 224, 0.85);
+}
+
+html[data-theme="olive"] {
+  --bg: #323F18;
+  --fg: #B5B10B;
+  --fg-muted: rgba(181, 177, 11, 0.88);
+}
+
+html[data-theme="navy"] {
+  --bg: #202C60;
+  --fg: #8FACCA;
+  --fg-muted: rgba(143, 172, 202, 0.88);
+}
+
+html[data-theme="espresso"] {
+  --bg: #532102;
+  --fg: #FFD0B2;
+  --fg-muted: rgba(255, 208, 178, 0.88);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+              color 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::selection {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+/* Subtle analog film grain */
+.film-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ==========================================================================
+   Full-Screen 12x8 Matrix Preloader (exact dondregreen.com style)
+   ========================================================================== */
+.preloader-matrix {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background-color: var(--bg);
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  padding: 0;
+  overflow: hidden;
+  pointer-events: none;
+  direction: ltr;
+  transition: background-color 0.55s ease;
+}
+
+.preloader-matrix.is-transparent {
+  background-color: transparent;
+}
+
+.preloader-matrix.is-done {
+  display: none;
+}
+
+.matrix-cell {
+  display: grid;
+  place-items: center;
+  user-select: none;
+}
+
+.preloader-inactive,
+.preloader-active {
+  display: inline-block;
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: clamp(2.4rem, 7.2vw, 7.6rem);
+  font-weight: 400;
+  line-height: 1;
+  color: var(--fg);
+  will-change: filter, opacity, transform;
+}
+
+.preloader-matrix.is-arabic {
+  direction: rtl;
+}
+
+.preloader-matrix.is-arabic .preloader-inactive,
+.preloader-matrix.is-arabic .preloader-active {
+  font-family: 'Amiri', Georgia, serif;
+  font-size: clamp(2.6rem, 7.6vw, 7.8rem);
+}
+
+.preloader-inactive {
+  opacity: 0.45;
+  filter: blur(6px);
+}
+
+.preloader-active {
+  opacity: 0.45;
+  filter: blur(6px);
+}
+
+/* ==========================================================================
+   Bold Camera Viewfinder L-Brackets (exact dondregreen.com proportions)
+   ========================================================================== */
+.viewfinder {
+  position: fixed;
+  inset: clamp(14px, 1.8vw, 24px);
+  pointer-events: none;
+  z-index: 20;
+}
+
+.vf-corner {
+  position: absolute;
+  width: clamp(34px, 6.2vw, 84px);
+  height: clamp(34px, 6.2vw, 84px);
+  border-color: var(--fg);
+  border-style: solid;
+  transition: border-color 0.6s ease;
+}
+
+.vf-tl { top: 0; left: 0; border-width: 1px 0 0 1px; }
+.vf-tr { top: 0; right: 0; border-width: 1px 1px 0 0; }
+.vf-bl { bottom: 0; left: 0; border-width: 0 0 1px 1px; }
+.vf-br { bottom: 0; right: 0; border-width: 0 1px 1px 0; }
+
+/* ==========================================================================
+   Main Shell & Persistent HUD
+   ========================================================================== */
+.page-shell {
+  position: relative;
+  z-index: 10;
+  height: 100dvh;
+  width: 100%;
+  padding: clamp(26px, 3vw, 40px) clamp(28px, 3.8vw, 52px);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  align-items: center;
+}
+
+.hud {
+  display: flex;
+  align-items: center;
+  font-size: clamp(0.76rem, 0.95vw, 0.88rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.hud-top {
+  justify-content: center;
+}
+
+.hud-bottom {
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
+html[dir="rtl"] .hud {
+  letter-spacing: 0.02em;
+}
+
+.hud-btn {
+  appearance: none;
+  background: transparent;
+  border: none;
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: inherit;
+  font-weight: 600;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+  padding: 0.35rem 0.4rem;
+  white-space: nowrap;
+  transition: opacity 0.25s ease;
+}
+
+.hud-btn:hover {
+  opacity: 0.65;
+}
+
+.hud-btn:focus-visible {
+  outline: 1px solid var(--fg);
+  outline-offset: 4px;
+}
+
+.hud-center-meta {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.meta-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(0.95rem, 1.25vw, 1.15rem);
+  letter-spacing: 0.04em;
+}
+
+.meta-sans {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: clamp(0.76rem, 0.95vw, 0.88rem);
+  letter-spacing: 0.08em;
+}
+
+.hud-clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(0.72rem, 0.9vw, 0.84rem);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.clock-dot {
+  margin: 0 0.2rem;
+}
+
+/* ==========================================================================
+   Hero Centerpiece — Massive Full-Width Asymmetric Wordmark
+   ========================================================================== */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.2rem, 3.2vh, 2.8rem);
+  width: 100%;
+  will-change: filter, opacity, transform;
+  transition: filter 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.42s ease,
+              transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero.is-switching {
+  filter: blur(14px);
+  opacity: 0.15;
+  transform: scale(0.985);
+}
+
+.hero-name {
+  font-family: var(--font-display);
+  font-weight: 400;
+  width: 100%;
+  max-width: 1380px;
+  display: flex;
+  flex-direction: column;
+  color: var(--fg);
+  will-change: transform;
+}
+
+html[dir="ltr"] .hero-name {
+  font-size: clamp(3.6rem, 15.2vw, 14.2rem);
+  line-height: 0.94;
+  gap: 0.04em;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+html[dir="rtl"] .hero-name {
+  font-size: clamp(4.2rem, 14.5vw, 13rem);
+  line-height: 1.04;
+  gap: 0.04em;
+  letter-spacing: 0;
+}
+
+#name-line-1 {
+  align-self: flex-start;
+}
+
+#name-line-2 {
+  align-self: flex-end;
+}
+
+.name-line {
+  display: block;
+}
+
+.hero-char {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.coming-soon-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  text-align: center;
+}
+
+.coming-soon-text {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 300;
+  color: var(--fg);
+  line-height: 1.1;
+}
+
+html[dir="ltr"] .coming-soon-text {
+  font-size: clamp(1.8rem, 3.8vw, 3.4rem);
+  letter-spacing: 0.04em;
+}
+
+html[dir="rtl"] .coming-soon-text {
+  font-size: clamp(2.2rem, 4.4vw, 3.8rem);
+  font-weight: 400;
+}
+
+.hero-caption {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(0.72rem, 0.95vw, 0.84rem);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+/* ==========================================================================
+   Responsive Adjustments
+   ========================================================================== */
+@media (max-width: 720px) {
+  .hud-center-meta {
+    display: none;
+  }
+
+  .hud {
+    font-size: 0.72rem;
+  }
+
+  .hud-clock {
+    font-size: 0.68rem;
+  }
+
+  .page-shell {
+    padding: 24px 20px;
+  }
+
+  .viewfinder {
+    inset: 12px;
+  }
+
+  .vf-corner {
+    width: 34px;
+    height: 34px;
+  }
+
+  .preloader-matrix {
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: repeat(12, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader-matrix {
+    display: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
